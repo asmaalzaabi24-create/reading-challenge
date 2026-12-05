@@ -90,6 +90,6 @@ export default async (req) => {
     }
     return bad("not found", 404);
   } catch (e) {
-    return bad("server", 500);
+    return bad("server:" + (e && e.message ? e.message : e), 500);
   }
 };
