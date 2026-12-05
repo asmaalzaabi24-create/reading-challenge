@@ -91,3 +91,5 @@ export default async (req) => {
     return bad("not found", 404);
   } catch (e) {
     return bad("server", 500);
+  }
+};
