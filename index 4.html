@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رِحْلَةُ القِصَصِ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7e6;--card:#fff;--ink:#2b2a4c;--p:#ff7a3d;--s:#2bb3a3;--y:#ffc93c;--ok:#1f9d55;--bad:#e2603f;--line:#f0dfc0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b33;--card:#2a2850;--ink:#fff4de;--line:#443f78;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,var(--p),var(--y));color:#fff;text-align:center;padding:18px 12px;border-radius:0 0 28px 28px}
+header h1{margin:0;font-size:1.7rem;text-shadow:0 2px 0 rgba(0,0,0,.15)}header p{margin:0}
+main{flex:1;width:100%;max-width:980px;margin:auto;padding:16px}
+footer{text-align:center;padding:14px;font-weight:700;background:var(--card);border-top:3px dashed var(--y)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.card:hover{transform:translateY(-4px);border-color:var(--p)}
+.av{width:54px;height:54px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#fff}
+.card b{display:block}.card small{display:block;opacity:.8;font-size:.8rem}
+.btn{background:var(--p);color:#fff;border:0;border-radius:14px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;margin:3px}
+.btn.alt{background:var(--s)}.btn.gray{background:#8a86a8}
+.story-box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin:12px 0}
+.text{font-size:1.6rem;line-height:2.3;background:rgba(255,201,60,.18);border-radius:16px;padding:14px}
+.q{border-top:2px dashed var(--line);padding:10px 0}
+.opt{display:block;width:100%;text-align:right;margin:6px 0;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;color:inherit;cursor:pointer}
+.opt.ok{background:#c9f2d9;border-color:var(--ok);color:#124}.opt.bad{background:#ffd9cc;border-color:var(--bad);color:#412}
+.fb{font-weight:700;margin-top:4px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+input[type=text]{font:inherit;padding:8px;border-radius:12px;border:2px solid var(--line);width:70%;background:var(--bg);color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:14px;z-index:20}
+.modal.on{display:grid}.box{background:var(--card);border-radius:22px;padding:20px;max-width:440px;text-align:center}
+#cert{background:#fffdf3;color:#3b2f0b;border:10px double #d9a521;border-radius:10px;padding:24px 16px;max-width:620px;text-align:center;width:100%}
+#cert h2{font-size:2rem;margin:4px;color:#c26a00}#cert .nm{font-size:2rem;font-weight:900;color:#1b7f75;border-bottom:2px dotted #d9a521;display:inline-block;padding:0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#certm{position:absolute;inset:0;background:#fff;display:block}#cert{position:absolute;top:10mm;left:0;right:0;margin:auto}.np{display:none!important}}
+select{font:inherit;max-width:100%;padding:4px;border-radius:10px;margin-top:4px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}textarea{font:inherit}
+</style>
+</head>
+<body>
+<header><h1>📚 رِحْلَةُ القِصَصِ</h1><p>اِقْرَأْ، سَجِّلْ صَوْتَكَ، وَأَجِبْ عَنِ الأَسْئِلَةِ لِتَنَالَ شَهَادَتَكَ!</p></header>
+<main id="app"></main>
+<footer>إعداد: أستاذة أسماء الزعابية</footer>
+
+<div class="modal" id="msgm"><div class="box"><div id="msgt" style="font-size:1.15rem"></div><button class="btn" onclick="$('#msgm').classList.remove('on')">حَسَنًا 😊</button></div></div>
+<div class="modal" id="certm"><div style="width:100%;display:grid;place-items:center">
+<div id="cert"><div style="font-size:2.4rem">🏆🌟🏆</div><h2>شَهَادَةُ تَقْدِيرٍ</h2>
+<p>تُهْدِي المُعَلِّمَةُ هَذِهِ الشَّهَادَةَ تَقْدِيرًا لِلْمُجْتَهِدِ/ـةِ</p>
+<div class="nm" id="cn"></div>
+<p>عَلَى قِرَاءَةِ قِصَّةِ «<b id="ct"></b>» وَحَلِّ أَسْئِلَتِهَا بِتَمَيُّزٍ</p>
+<p id="cp" style="font-weight:700;color:#1b7f75"></p><p id="cd"></p><p><b>أُسْتَاذَة أَسْمَاءُ الزعابية</b></p></div>
+<div class="np" style="margin-top:10px"><button class="btn" onclick="window.print()">🖨️ طِبَاعَةٌ / حِفْظٌ PDF</button><button class="btn gray" onclick="$('#certm').classList.remove('on')">إِغْلَاقٌ</button></div></div></div>
+
+<script>
+/* ===== إدارة المحتوى: عدّلي القوائم أدناه ===== */
+const TEACHER_PIN=""; /* الرمز الحقيقي يُضبط في Netlify باسم TEACHER_PIN */
+// المستوى: A = تأسيس، B = متوسط، C = متقدم (لا يظهر للطلاب)
+const STUDENTS=[
+["عبد الرحمن","A"],["محمد مسعود","A"],["محمد هاشل","A"],["نوف الخروصي","A"],["نوف البلوشي","A"],["خلفان","A"],
+["منال","B"],["فاطمة","B"],["ملاك","B"],["أليمان","B"],["الريم","B"],["ريم","B"],["البيلسان","B"],["مهرة","B"],["حاتم","B"],["قصي","B"],
+["شيم","C"],["ريما","C"],["تميم","C"],["غلا","C"],["فيصل","C"],["شوق","C"],["معتز","C"],["علي","C"],["مريم","C"],["عبدالله","C"],
+/* ===== الصف الثالث (ثاني): الاسم، المستوى، 2 ===== */
+["أحمد","A",2],["إسماعيل","A",2],["تميم ٢","A",2],["حسام","A",2],["شهاب البكري","A",2],["فراس","A",2],["هود","A",2],
+["بندر","B",2],["تسنيم","B",2],["حسن","B",2],["حمد","B",2],["عبدالرحمن","B",2],["محمد البريكي","B",2],["محمد الشكيلي","B",2],["ميرة","B",2],
+["أرجوان","C",2],["حور","C",2],["درة","C",2],["رئام","C",2],["زهير","C",2],["شهاب الحارثي","C",2],["نهى","C",2],["هديل","C",2],["وهب","C",2],["هاجر","C",2]];
+const mc=(q,o,a)=>({t:"mc",q,o,a}),tf=(q,a)=>({t:"tf",q,a}),sa=(q,k,ans)=>({t:"sa",q,k,ans});
+const STORIES={
+A:[
+{e:"🐱",t:"القِطَّةُ الصَّغِيرَةُ",x:"لَدَى سَلْمَى قِطَّةٌ صَغِيرَةٌ اسْمُهَا لُولُو. تُحِبُّ لُولُو شُرْبَ الحَلِيبِ. فَرْوُهَا نَاعِمٌ وَأَبْيَضُ كَالثَّلْجِ، وَعَيْنَاهَا تَلْمَعَانِ كَالنُّجُومِ. تَقْفِزُ لُولُو فَرِحَةً كُلَّمَا رَأَتْ سَلْمَى تَحْمِلُ كَأْسَ الحَلِيبِ. كُلَّ صَبَاحٍ تَلْعَبُ مَعَ سَلْمَى فِي الحَدِيقَةِ. تَرْكُضُ لُولُو خَلْفَ الفَرَاشَاتِ المُلَوَّنَةِ، وَتَضْحَكُ سَلْمَى كَثِيرًا. وَعِنْدَمَا يَحِلُّ المَسَاءُ تَعُودَانِ إِلَى البَيْتِ، وَتَنَامُ لُولُو سَعِيدَةً قُرْبَ سَرِيرِ سَلْمَى.",
+ q:[mc("مَا اسْمُ القِطَّةِ؟",["لُولُو","مِيمِي","سُكَّر"],0),tf("تُحِبُّ لُولُو شُرْبَ الحَلِيبِ.",true),sa("أَيْنَ تَلْعَبُ لُولُو مَعَ سَلْمَى؟",["حديقه"],"فِي الحَدِيقَةِ"),mc("مَنْ تَمْلِكُ القِطَّةَ؟",["سَلْمَى","سَارَةُ","أُمِّي"],0),mc("مَاذَا تُحِبُّ لُولُو أَنْ تَشْرَبَ؟",["المَاءَ","العَصِيرَ","الحَلِيبَ"],2),tf("تَلْعَبُ لُولُو مَعَ سَلْمَى فِي الصَّبَاحِ.",true),sa("مَا وَصْفُ القِطَّةِ فِي القِصَّةِ؟",["صغير"],"صَغِيرَةٌ")]},
+{e:"🌅",t:"الوَلَدُ النَّشِيطُ",x:"يَسْتَيْقِظُ سَالِمٌ مُبَكِّرًا. يَغْسِلُ وَجْهَهُ وَيَلْبَسُ مَلَابِسَهُ. بَعْدَ ذَلِكَ يَتَنَاوَلُ فُطُورَهُ مَعَ أُمِّهِ وَأَبِيهِ، وَيَشْرَبُ كَأْسَ حَلِيبٍ. ثُمَّ يُرَتِّبُ حَقِيبَتَهُ وَيَضَعُ فِيهَا كُتُبَهُ وَدَفَاتِرَهُ. ثُمَّ يَذْهَبُ إِلَى المَدْرَسَةِ بِسُرُورٍ. فِي الطَّرِيقِ يُسَلِّمُ عَلَى جَارِهِ وَيَبْتَسِمُ لِأَصْدِقَائِهِ. وَعِنْدَمَا يَصِلُ يَجْلِسُ فِي صَفِّهِ، وَيَسْتَعِدُّ لِيَوْمٍ جَمِيلٍ مِنَ التَّعَلُّمِ.",
+ q:[mc("مَاذَا يَفْعَلُ سَالِمٌ فِي الصَّبَاحِ؟",["يَنَامُ","يَسْتَيْقِظُ مُبَكِّرًا","يَلْعَبُ"],1),tf("يَذْهَبُ سَالِمٌ إِلَى المَدْرَسَةِ بِسُرُورٍ.",true),sa("مَاذَا يَغْسِلُ سَالِمٌ؟",["وجه"],"وَجْهَهُ"),mc("مَتَى يَسْتَيْقِظُ سَالِمٌ؟",["مُتَأَخِّرًا","مُبَكِّرًا","فِي المَسَاءِ"],1),mc("إِلَى أَيْنَ يَذْهَبُ سَالِمٌ؟",["السُّوقِ","المَدْرَسَةِ","الحَدِيقَةِ"],1),tf("يَلْبَسُ سَالِمٌ مَلَابِسَهُ بَعْدَ غَسْلِ وَجْهِهِ.",true),sa("بِمَاذَا يَشْعُرُ سَالِمٌ وَهُوَ ذَاهِبٌ إِلَى المَدْرَسَةِ؟",["سرور","فرح","سعيد","سعاد"],"بِسُرُورٍ")]},
+{e:"🌳",t:"الشَّجَرَةُ الكَبِيرَةُ",x:"فِي حَدِيقَتِنَا شَجَرَةٌ كَبِيرَةٌ. تَجْلِسُ عَلَيْهَا العَصَافِيرُ. أَغْصَانُهَا طَوِيلَةٌ وَأَوْرَاقُهَا كَثِيرَةٌ، وَظِلُّهَا بَارِدٌ فِي الصَّيْفِ. نَجْلِسُ تَحْتَهَا أَنَا وَإِخْوَتِي وَنَقْرَأُ القِصَصَ. نَسْقِيهَا كُلَّ يَوْمٍ لِتَبْقَى خَضْرَاءَ. وَفِي الرَّبِيعِ تَظْهَرُ عَلَيْهَا أَزْهَارٌ صَغِيرَةٌ جَمِيلَةٌ. نُحِبُّ شَجَرَتَنَا كَثِيرًا وَنُحَافِظُ عَلَيْهَا.",
+ q:[mc("مَنْ يَجْلِسُ عَلَى الشَّجَرَةِ؟",["العَصَافِيرُ","القِطَطُ","الأَسْمَاكُ"],0),tf("الشَّجَرَةُ صَغِيرَةٌ.",false),sa("لِمَاذَا نَسْقِي الشَّجَرَةَ؟",["خضراء","خضر","تبقى"],"لِتَبْقَى خَضْرَاءَ"),mc("أَيْنَ تَقِفُ الشَّجَرَةُ؟",["فِي الحَدِيقَةِ","عَلَى السَّطْحِ","فِي المَطْبَخِ"],0),mc("مَا لَوْنُ الشَّجَرَةِ؟",["أَحْمَرُ","أَخْضَرُ","أَزْرَقُ"],1),tf("نَسْقِي الشَّجَرَةَ كُلَّ يَوْمٍ.",true),sa("كَمْ مَرَّةً نَسْقِي الشَّجَرَةَ؟",["يوم"],"كُلَّ يَوْمٍ")]},
+{e:"🎁",t:"هَدِيَّةُ أُمِّي",x:"أَهْدَتْنِي أُمِّي كِتَابًا جَمِيلًا. قَرَأْتُهُ مَعَ أُخْتِي. كَانَ فِي الكِتَابِ صُوَرٌ مُلَوَّنَةٌ لِحَيَوَانَاتٍ لَطِيفَةٍ. جَلَسْنَا عَلَى السَّجَّادَةِ وَقَرَأْنَا القِصَّةَ مَرَّتَيْنِ، وَضَحِكْنَا كَثِيرًا مِنَ الأَرْنَبِ الصَّغِيرِ. شَكَرْتُ أُمِّي وَقَبَّلْتُهَا. ثُمَّ وَضَعْتُ الكِتَابَ فِي مَكْتَبَتِي بِعِنَايَةٍ، وَقَرَّرْتُ أَنْ أَقْرَأَ كُلَّ يَوْمٍ.",
+ q:[mc("مَاذَا أَهْدَتِ الأُمُّ؟",["لُعْبَةً","كِتَابًا","حَلْوَى"],1),tf("قَرَأَ الطِّفْلُ الكِتَابَ مَعَ أَخِيهِ.",false),sa("مَعَ مَنْ قَرَأَ الطِّفْلُ الكِتَابَ؟",["اخت"],"مَعَ أُخْتِهِ"),mc("مَنْ أَهْدَى الكِتَابَ؟",["أَبِي","أُمِّي","مُعَلِّمَتِي"],1),mc("كَيْفَ كَانَ الكِتَابُ؟",["جَمِيلًا","قَدِيمًا","مُمَزَّقًا"],0),tf("شَكَرَ الطِّفْلُ أُمَّهُ.",true),sa("مَاذَا فَعَلَ الطِّفْلُ بَعْدَ أَنْ شَكَرَ أُمَّهُ؟",["قبل"],"قَبَّلَهَا")]}],
+B:[
+{e:"🐝",t:"نَحْلَةٌ مُجْتَهِدَةٌ",x:"كَانَتْ نَحْلَةٌ تَطِيرُ بَيْنَ الأَزْهَارِ كُلَّ صَبَاحٍ لِتَجْمَعَ الرَّحِيقَ. تَعِبَتْ مَرَّةً، لَكِنَّهَا لَمْ تَتَوَقَّفْ. كَانَتِ الشَّمْسُ حَارَّةً وَالطَّرِيقُ طَوِيلًا، وَأَجْنِحَتُهَا الصَّغِيرَةُ تُؤْلِمُهَا. رَأَتْهَا فَرَاشَةٌ وَسَأَلَتْهَا: «لِمَاذَا تَتْعَبِينَ هَكَذَا؟» فَأَجَابَتِ النَّحْلَةُ: «لِأَنَّ خَلِيَّتِي تَنْتَظِرُ عَمَلِي، وَالِاجْتِهَادُ يَجْلِبُ السَّعَادَةَ». وَاصَلَتْ طَيَرَانَهَا بَيْنَ الأَزْهَارِ حَتَّى امْتَلَأَتْ بِالرَّحِيقِ. وَفِي المَسَاءِ عَادَتْ إِلَى الخَلِيَّةِ فَرِحَةً، وَصَنَعَتْ مَعَ صَدِيقَاتِهَا عَسَلًا لَذِيذًا. وَقَالَتْ لَهَا مَلِكَةُ الخَلِيَّةِ: «شُكْرًا لَكِ، فَأَنْتِ نَحْلَةٌ مُجْتَهِدَةٌ».",
+ q:[mc("مَاذَا تَجْمَعُ النَّحْلَةُ؟",["المَاءَ","الرَّحِيقَ","الأَوْرَاقَ"],1),tf("تَوَقَّفَتِ النَّحْلَةُ عِنْدَمَا تَعِبَتْ.",false),sa("مَاذَا صَنَعَتِ النَّحْلَاتُ؟",["عسل"],"عَسَلًا"),mc("بَيْنَ مَاذَا كَانَتِ النَّحْلَةُ تَطِيرُ؟",["الأَشْجَارِ","الأَزْهَارِ","السُّحُبِ"],1),mc("إِلَى أَيْنَ عَادَتِ النَّحْلَةُ فِي المَسَاءِ؟",["الخَلِيَّةِ","الغَابَةِ","البَيْتِ"],0),tf("عَادَتِ النَّحْلَةُ حَزِينَةً.",false),sa("مَاذَا تَتَعَلَّمُ مِنَ النَّحْلَةِ؟ (اِسْتَنْتِجْ)",["اجتهاد","جد","عمل","تعب","صبر","مثابر"],"الِاجْتِهَادَ وَعَدَمَ الِاسْتِسْلَامِ")]},
+{e:"⛵",t:"سَفِينَةُ الأَحْلَامِ",x:"حَلَمَ حَمَدٌ بِأَنْ يَكُونَ رُبَّانَ سَفِينَةٍ. ذَهَبَ مَعَ جَدِّهِ إِلَى الشَّاطِئِ وَتَعَلَّمَ كَيْفَ يَقْرَأُ الخَرِيطَةَ. كَانَ الجَدُّ بَحَّارًا قَدِيمًا يَعْرِفُ البَحْرَ وَالنُّجُومَ. أَرَاهُ البُوصَلَةَ وَشَرَحَ لَهُ كَيْفَ تُشِيرُ دَائِمًا إِلَى الشِّمَالِ. جَرَّبَ حَمَدٌ أَنْ يَرْسُمَ طَرِيقًا عَلَى الخَرِيطَةِ وَأَخْطَأَ مَرَّتَيْنِ، لَكِنَّهُ لَمْ يَغْضَبْ بَلْ حَاوَلَ مِنْ جَدِيدٍ حَتَّى نَجَحَ. قَالَ لَهُ جَدُّهُ: «مَنْ يَتَعَلَّمْ يَصِلْ». اِبْتَسَمَ حَمَدٌ وَشَعَرَ أَنَّ حُلْمَهُ أَصْبَحَ أَقْرَبَ، وَعَادَ إِلَى البَيْتِ يَحْلُمُ بِرِحْلَتِهِ الأُولَى.",
+ q:[mc("مَعَ مَنْ ذَهَبَ حَمَدٌ إِلَى الشَّاطِئِ؟",["جَدِّهِ","صَدِيقِهِ","مُعَلِّمِهِ"],0),tf("حَلَمَ حَمَدٌ بِأَنْ يَصِيرَ طَبِيبًا.",false),sa("مَاذَا تَعَلَّمَ حَمَدٌ؟",["خريط"],"قِرَاءَةَ الخَرِيطَةِ"),mc("مَاذَا حَلَمَ حَمَدٌ أَنْ يَكُونَ؟",["طَبِيبًا","رُبَّانَ سَفِينَةٍ","مُعَلِّمًا"],1),mc("أَيْنَ تَعَلَّمَ حَمَدٌ مَعَ جَدِّهِ؟",["عِنْدَ الشَّاطِئِ","فِي المَدْرَسَةِ","فِي المَطْبَخِ"],0),tf("قَالَ الجَدُّ: مَنْ يَتَعَلَّمْ يَصِلْ.",true),sa("مَاذَا يَقْصِدُ الجَدُّ بِقَوْلِهِ؟ (اِسْتَنْتِجْ)",["علم","هدف","حلم","اجتهاد"],"أَنَّ التَّعَلُّمَ يُوصِلُنَا إِلَى أَحْلَامِنَا")]},
+{e:"🌧️",t:"المَطَرُ الأَوَّلُ",x:"نَزَلَ المَطَرُ فِي القَرْيَةِ بَعْدَ شَهْرَيْنِ مِنَ الجَفَافِ. كَانَتِ الأَرْضُ يَابِسَةً وَالسَّمَاءُ صَافِيَةً، وَكَانَ النَّاسُ يَنْتَظِرُونَ قَطْرَةً وَاحِدَةً. فَجْأَةً تَجَمَّعَتِ السُّحُبُ الرَّمَادِيَّةُ وَسُمِعَ صَوْتُ الرَّعْدِ. ثُمَّ بَدَأَتِ القَطَرَاتُ تَنْزِلُ عَلَى الأَسْطُحِ وَالطُّرُقَاتِ. خَرَجَ الأَطْفَالُ يَرْكُضُونَ فَرِحِينَ، وَابْتَسَمَ المُزَارِعُ لِأَنَّ زَرْعَهُ سَيَنْمُو. وَقَفَتِ الجَدَّةُ عِنْدَ النَّافِذَةِ وَقَالَتْ: «الحَمْدُ لِلَّهِ عَلَى هَذِهِ النِّعْمَةِ». وَفِي الصَّبَاحِ التَّالِي كَانَتِ الأَرْضُ خَضْرَاءَ وَرَائِحَتُهَا جَمِيلَةً.",
+ q:[mc("لِمَاذَا ابْتَسَمَ المُزَارِعُ؟",["لِأَنَّهُ سَافَرَ","لِأَنَّ زَرْعَهُ سَيَنْمُو","لِأَنَّهُ نَامَ"],1),tf("نَزَلَ المَطَرُ بَعْدَ شَهْرَيْنِ مِنَ الجَفَافِ.",true),sa("كَيْفَ شَعَرَ الأَطْفَالُ؟",["فرح","سعد","سرور"],"فَرِحِينَ"),mc("كَمْ مَضَى مِنَ الجَفَافِ قَبْلَ المَطَرِ؟",["شَهْرَانِ","أُسْبُوعٌ","سَنَةٌ"],0),mc("مَاذَا فَعَلَ الأَطْفَالُ عِنْدَ نُزُولِ المَطَرِ؟",["نَامُوا","خَرَجُوا يَرْكُضُونَ","بَكَوْا"],1),tf("ابْتَسَمَ المُزَارِعُ حُزْنًا.",false),sa("لِمَاذَا يُعَدُّ المَطَرُ مُهِمًّا لِلْقَرْيَةِ؟",["زرع","نبات","ماء","جفاف"],"لِأَنَّهُ يُسْقِي الزَّرْعَ")]},
+{e:"🥛",t:"الصِّدْقُ يُنْجِي",x:"كَسَرَتْ هِنْدٌ كُوبَ أُمِّهَا بِالخَطَإِ. كَانَ الكُوبُ مِنْ أَجْمَلِ مَا تَمْلِكُ أُمُّهَا، وَكَانَتْ هِنْدٌ تُسَاعِدُهَا فِي المَطْبَخِ. سَقَطَ مِنْ يَدِهَا فَتَنَاثَرَتْ قِطَعُهُ عَلَى الأَرْضِ. فَكَّرَتْ هِنْدٌ أَنْ تُخْفِيَ القِطَعَ، لَكِنَّهَا تَذَكَّرَتْ أَنَّ الكَذِبَ عَمَلٌ سَيِّئٌ. خَافَتْ قَلِيلًا ثُمَّ اعْتَرَفَتْ بِصِدْقٍ. اِبْتَسَمَتْ أُمُّهَا وَقَالَتْ: «شُكْرًا لِصِدْقِكِ يَا هِنْدُ». ثُمَّ تَعَاوَنَتَا عَلَى تَنْظِيفِ المَكَانِ، وَشَعَرَتْ هِنْدٌ بِرَاحَةٍ جَمِيلَةٍ لِأَنَّهَا قَالَتِ الحَقِيقَةَ.",
+ q:[mc("مَاذَا كَسَرَتْ هِنْدٌ؟",["صَحْنًا","كُوبَ أُمِّهَا","نَافِذَةً"],1),tf("كَذَبَتْ هِنْدٌ عَلَى أُمِّهَا.",false),sa("لِمَاذَا شَكَرَتِ الأُمُّ هِنْدًا؟",["صدق"],"لِصِدْقِهَا"),mc("لِمَنْ كَانَ الكُوبُ؟",["لِهِنْدٍ","لِأُمِّهَا","لِأَبِيهَا"],1),mc("كَيْفَ شَعَرَتْ هِنْدٌ بَعْدَ الكَسْرِ؟",["خَافَتْ قَلِيلًا","ضَحِكَتْ","غَضِبَتْ"],0),tf("اِعْتَرَفَتْ هِنْدٌ بِصِدْقٍ.",true),sa("مَاذَا تَفْعَلُ لَوْ كَسَرْتَ شَيْئًا؟",["اعتر","صدق","اخبر","اقول"],"أَعْتَرِفُ بِصِدْقٍ")]}],
+C:[
+{e:"🏝️",t:"سِرُّ الجَزِيرَةِ الزَّرْقَاءِ",x:"أَبْحَرَ الصَّدِيقَانِ خَالِدٌ وَسَلْوَى فِي قَارِبٍ صَغِيرٍ حَتَّى وَصَلَا إِلَى جَزِيرَةٍ هَادِئَةٍ. كَانَ المَوْجُ خَفِيفًا وَالنَّوَارِسُ تَحُومُ فَوْقَ رُؤُوسِهِمَا، وَرِمَالُهَا نَاعِمَةٌ تَلْمَعُ تَحْتَ الشَّمْسِ. تَجَوَّلَا بَيْنَ النَّخِيلِ وَالصُّخُورِ يَبْحَثَانِ عَنْ شَيْءٍ غَرِيبٍ. وَجَدَا صُنْدُوقًا قَدِيمًا فِيهِ خَرِيطَةٌ وَرِسَالَةٌ تَقُولُ: «الكَنْزُ الحَقِيقِيُّ هُوَ العِلْمُ». فَتَحَ خَالِدٌ الخَرِيطَةَ فَرَأَى عَلَيْهَا رُمُوزًا غَرِيبَةً، وَقَرَأَتْ سَلْوَى الرِّسَالَةَ بِصَوْتٍ عَالٍ. صَمَتَ الصَّدِيقَانِ لَحْظَةً يُفَكِّرَانِ فِي مَعْنَى الكَلِمَاتِ. أَدْرَكَا أَنَّ الذَّهَبَ يَنْفَدُ، أَمَّا المَعْرِفَةُ فَتَبْقَى وَتَزْدَادُ كُلَّمَا شَارَكْنَاهَا. عَادَا إِلَى قَرْيَتِهِمَا وَقَرَّرَا بِنَاءَ مَكْتَبَةٍ يَقْرَأُ فِيهَا الجَمِيعُ. وَبَعْدَ أَشْهُرٍ امْتَلَأَتِ المَكْتَبَةُ بِالأَطْفَالِ وَالكُتُبِ، وَكَتَبَ الصَّدِيقَانِ عَلَى بَابِهَا: «هُنَا يَبْدَأُ الكَنْزُ».",
+ q:[mc("مَاذَا وَجَدَ الصَّدِيقَانِ فِي الصُّنْدُوقِ؟",["ذَهَبًا","خَرِيطَةً وَرِسَالَةً","سَيْفًا"],1),tf("قَرَّرَ الصَّدِيقَانِ بِنَاءَ مَكْتَبَةٍ.",true),sa("لِمَاذَا قَرَّرَا بِنَاءَ مَكْتَبَةٍ؟ (اِسْتَنْتِجْ)",["علم","قرا","كتب"],"لِأَنَّ الكَنْزَ الحَقِيقِيَّ هُوَ العِلْمُ"),mc("بِمَاذَا أَبْحَرَ الصَّدِيقَانِ؟",["قَارِبٍ صَغِيرٍ","سَفِينَةٍ كَبِيرَةٍ","طَائِرَةٍ"],0),mc("مَنْ هُمَا الصَّدِيقَانِ؟",["خَالِدٌ وَسَلْوَى","سَالِمٌ وَهِنْدٌ","مَاجِدٌ وَيُوسُفُ"],0),tf("وَجَدَ الصَّدِيقَانِ الصُّنْدُوقَ جَدِيدًا.",false),sa("مَا الكَنْزُ الحَقِيقِيُّ كَمَا وَرَدَ فِي الرِّسَالَةِ؟",["علم"],"العِلْمُ")]},
+{e:"🌱",t:"العَالِمُ الصَّغِيرُ",x:"لَاحَظَ يُوسُفُ أَنَّ نَبْتَتَهُ فِي الزَّاوِيَةِ المُظْلِمَةِ ذَبُلَتْ، بَيْنَمَا نَمَتِ النَّبْتَةُ قُرْبَ النَّافِذَةِ. كَانَتَا مِنْ نَوْعٍ وَاحِدٍ، وَزَرَعَهُمَا فِي اليَوْمِ نَفْسِهِ بِالتُّرْبَةِ نَفْسِهَا. تَعَجَّبَ يُوسُفُ وَسَأَلَ نَفْسَهُ: مَا الَّذِي اخْتَلَفَ بَيْنَهُمَا؟ فَكَّرَ طَوِيلًا ثُمَّ كَتَبَ فِي دَفْتَرِهِ: «النَّبَاتُ يَحْتَاجُ إِلَى الضَّوْءِ لِيَعِيشَ». وَأَخَذَ يُجَرِّبُ لِيَتَأَكَّدَ. نَقَلَ النَّبْتَةَ الذَّابِلَةَ إِلَى مَكَانٍ مُشْمِسٍ وَسَقَاهَا كُلَّ يَوْمٍ، وَسَجَّلَ مَا يَحْدُثُ فِي جَدْوَلٍ صَغِيرٍ. بَعْدَ أُسْبُوعٍ ظَهَرَتْ عَلَيْهَا أَوْرَاقٌ خَضْرَاءُ جَدِيدَةٌ. فَرِحَ يُوسُفُ لِأَنَّ تَجْرِبَتَهُ أَثْبَتَتْ فِكْرَتَهُ. وَعَرَضَ نَتِيجَتَهُ عَلَى مُعَلِّمِهِ، فَشَكَرَهُ وَقَالَ: «العُلَمَاءُ يَبْدَؤُونَ بِسُؤَالٍ وَمُلَاحَظَةٍ».",
+ q:[mc("مَاذَا اسْتَنْتَجَ يُوسُفُ؟",["النَّبَاتُ لَا يَحْتَاجُ المَاءَ","النَّبَاتُ يَحْتَاجُ إِلَى الضَّوْءِ","النَّبَاتُ يُحِبُّ الظَّلَامَ"],1),tf("ذَبُلَتِ النَّبْتَةُ القَرِيبَةُ مِنَ النَّافِذَةِ.",false),sa("لِمَاذَا ذَبُلَتِ النَّبْتَةُ فِي الزَّاوِيَةِ؟",["ضوء","مظلم","ظلام"],"لِعَدَمِ وُصُولِ الضَّوْءِ إِلَيْهَا"),mc("أَيْنَ نَمَتِ النَّبْتَةُ الجَيِّدَةُ؟",["قُرْبَ النَّافِذَةِ","فِي الزَّاوِيَةِ","تَحْتَ السَّرِيرِ"],0),mc("أَيْنَ كَتَبَ يُوسُفُ مَلَاحَظَتَهُ؟",["عَلَى الجِدَارِ","فِي دَفْتَرِهِ","عَلَى الطَّاوِلَةِ"],1),tf("أَخَذَ يُوسُفُ يُجَرِّبُ لِيَتَأَكَّدَ مِنْ فِكْرَتِهِ.",true),sa("مَا الصِّفَةُ الَّتِي تَظْهَرُ فِي شَخْصِيَّةِ يُوسُفَ؟ (اِسْتَنْتِجْ)",["فضول","ملاحظ","باحث","عالم","ذكي","مجتهد","تجرب","فكر"],"مُلَاحِظٌ وَفُضُولِيٌّ")]},
+{e:"🐰",t:"حَارِسُ الغَابَةِ",x:"كَانَ الأَرْنَبُ ذَكِيًّا يُحَذِّرُ الحَيَوَانَاتِ كُلَّمَا اقْتَرَبَ الخَطَرُ. كَانَ يَسْكُنُ تَحْتَ شَجَرَةِ سِدْرٍ قَدِيمَةٍ فِي أَطْرَافِ الغَابَةِ، وَيَصْحُو قَبْلَ الجَمِيعِ لِيُرَاقِبَ الطَّرِيقَ. وَكَانَتِ الحَيَوَانَاتُ تَثِقُ بِهِ وَتُصْغِي إِلَى نَصَائِحِهِ. وَفِي لَيْلَةٍ عَاصِفَةٍ سَمِعَ صَوْتَ فَيَضَانٍ، فَرَكَضَ يُنَادِي: «اِصْعَدُوا إِلَى التَّلِّ!» كَانَتِ الرِّيحُ شَدِيدَةً وَالظَّلَامُ كَثِيفًا، لَكِنَّ الأَرْنَبَ لَمْ يَخَفْ. طَرَقَ أَبْوَابَ الجُحُورِ وَاحِدًا وَاحِدًا، وَحَمَلَ الصِّغَارَ الَّذِينَ لَا يَسْتَطِيعُونَ الجَرْيَ. وَمَا إِنْ وَصَلَ الجَمِيعُ إِلَى التَّلِّ حَتَّى غَمَرَ المَاءُ الوَادِيَ. نَجَتِ الحَيَوَانَاتُ جَمِيعًا وَشَكَرَتْهُ بِحَرَارَةٍ. وَفِي الصَّبَاحِ قَالَ الأَسَدُ: «مَنْ يَحْمِي غَيْرَهُ هُوَ الحَارِسُ الحَقِيقِيُّ لِلْغَابَةِ».",
+ q:[mc("مَاذَا سَمِعَ الأَرْنَبُ فِي اللَّيْلَةِ العَاصِفَةِ؟",["صَوْتَ رَعْدٍ","صَوْتَ فَيَضَانٍ","صَوْتَ ذِئْبٍ"],1),tf("نَجَتِ الحَيَوَانَاتُ لِأَنَّهَا صَعِدَتِ التَّلَّ.",true),sa("اُذْكُرْ صِفَةً جَمِيلَةً فِي الأَرْنَبِ.",["ذكي","شجاع","حذر","ناصح","نشيط","منبه","يحذر"],"ذَكِيٌّ وَشُجَاعٌ"),mc("مَتَى سَمِعَ الأَرْنَبُ صَوْتَ الفَيَضَانِ؟",["فِي لَيْلَةٍ عَاصِفَةٍ","فِي الصَّبَاحِ","فِي الصَّيْفِ"],0),mc("مَاذَا نَادَى الأَرْنَبُ؟",["اِهْرُبُوا","اِصْعَدُوا إِلَى التَّلِّ","اِنْزِلُوا إِلَى النَّهْرِ"],1),tf("لَمْ تَشْكُرِ الحَيَوَانَاتُ الأَرْنَبَ.",false),sa("لِمَاذَا نَصْعَدُ إِلَى مَكَانٍ عَالٍ وَقْتَ الفَيَضَانِ؟",["نجا","ماء","امان","غرق","خطر"],"لِلنَّجَاةِ مِنَ المَاءِ")]},
+{e:"👛",t:"تَاجِرُ الأَمَانَةِ",x:"وَجَدَ مَاجِدٌ مَحْفَظَةً فِي السُّوقِ فِيهَا مَالٌ كَثِيرٌ. كَانَ السُّوقُ مُزْدَحِمًا بِالبَاعَةِ وَالزَّبَائِنِ، وَكَانَ مَاجِدٌ يَشْتَرِي الخُبْزَ لِأُمِّهِ. انْحَنَى وَالْتَقَطَهَا مِنْ تَحْتِ إِحْدَى الطَّاوِلَاتِ. فَتَحَهَا لِيَعْرِفَ لِمَنْ هِيَ، فَلَمْ يَجِدْ فِيهَا اسْمًا. وَمَعَ أَنَّ المَالَ كَانَ يَكْفِيهِ لِشِرَاءِ أَشْيَاءَ كَثِيرَةٍ، لَمْ تُحَدِّثْهُ نَفْسُهُ بِأَخْذِهِ. لَمْ يَتَرَدَّدْ، بَلْ سَأَلَ حَتَّى عَرَفَ صَاحِبَهَا وَأَعَادَهَا إِلَيْهِ. كَانَ الرَّجُلُ يَبْحَثُ عَنْهَا بِقَلَقٍ بَيْنَ الطَّاوِلَاتِ، فَكَادَ يَبْكِي مِنَ الفَرَحِ حِينَ رَآهَا. قَالَ الرَّجُلُ مُتَأَثِّرًا: «الأَمِينُ كَنْزٌ لَا يُقَدَّرُ بِثَمَنٍ». وَعِنْدَمَا عَادَ مَاجِدٌ إِلَى البَيْتِ حَكَى لِأُمِّهِ مَا حَدَثَ. ضَمَّتْهُ أُمُّهُ وَقَالَتْ: «أَنَا فَخُورَةٌ بِكَ يَا بُنَيَّ، فَالأَمَانَةُ أَغْلَى مِنَ المَالِ». وَمُنْذُ ذَلِكَ اليَوْمِ عَرَفَ أَهْلُ السُّوقِ مَاجِدًا بِاسْمِ «الأَمِينِ».",
+ q:[mc("مَاذَا فَعَلَ مَاجِدٌ بِالمَحْفَظَةِ؟",["أَعَادَهَا لِصَاحِبِهَا","احْتَفَظَ بِهَا","رَمَاهَا"],0),tf("تَرَدَّدَ مَاجِدٌ كَثِيرًا قَبْلَ إِعَادَةِ المَحْفَظَةِ.",false),sa("مَا الصِّفَةُ الَّتِي تَدُلُّ عَلَيْهَا تَصَرُّفَاتُ مَاجِدٍ؟",["امان","امين","صدق"],"الأَمَانَةُ"),mc("أَيْنَ وَجَدَ مَاجِدٌ المَحْفَظَةَ؟",["فِي السُّوقِ","فِي المَدْرَسَةِ","فِي البَيْتِ"],0),mc("مَاذَا فَعَلَ مَاجِدٌ لِيَعْرِفَ صَاحِبَ المَحْفَظَةِ؟",["سَأَلَ","اِنْتَظَرَ","نَسِيَ"],0),tf("كَانَ فِي المَحْفَظَةِ مَالٌ قَلِيلٌ.",false),sa("مَاذَا يَعْنِي قَوْلُ الرَّجُلِ: «الأَمِينُ كَنْزٌ»؟",["قيم","غال","ثمين","امان","مهم","ثمن"],"أَنَّ الأَمِينَ قِيمَتُهُ كَبِيرَةٌ")]}]
+};
+/* ===== نهاية إدارة المحتوى ===== */
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const norm=s=>s.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+const colors=["#ff7a3d","#2bb3a3","#8b6fe8","#e85d9b","#3d8bff","#e0a800"];
+let sorted=[...STUDENTS].sort((a,b)=>a[0].localeCompare(b[0],"ar"));
+const hash=n=>[...n].reduce((a,c)=>a+c.charCodeAt(0),0);
+function storiesOf(n){const lv=STUDENTS.find(s=>s[0]===n)[1],L=STORIES[lv],o=hash(n)%L.length;return L.map((_,i)=>L[(i+o)%L.length])}
+function msg(t){$("#msgt").innerHTML=t;$("#msgm").classList.add("on")}
+const doneOf=n=>store.get("done",{})[n]||{};
+
+function home(){
+ const me=store.get("me",null);
+ $("#app").innerHTML=`<h2>👋 أَهْلًا بِكُمْ! اِخْتَرْ اسْمَكَ لِتَبْدَأَ رِحْلَتَكَ</h2>
+ <div class="grid">${sorted.map(([n],i)=>{const st=storiesOf(n),d=Object.keys(doneOf(n)).length;
+ return `<button class="card" data-n="${n}"><div class="av" style="background:${colors[i%6]}">${n[0]}</div><b>${n}</b><small>${st[0].e} ${st[0].t}</small><small>${"⭐".repeat(d)||"✨ ٤ قِصَصٍ بِانْتِظَارِكَ"}</small></button>`}).join("")}</div>
+ ${me?`<p style="text-align:center"><button class="btn gray" id="sw">🔑 تَبْدِيلُ الطَّالِبِ (لِلْمُعَلِّمَةِ)</button></p>`:""}`;
+ document.querySelectorAll(".card").forEach(b=>b.onclick=()=>pick(b.dataset.n));
+ if($("#sw"))$("#sw").onclick=()=>{if(prompt("رَمْزُ المُعَلِّمَةِ:")===TEACHER_PIN){store.set("me",null);home()}else msg("الرَّمْزُ غَيْرُ صَحِيحٍ")};
+}
+function pick(n){
+ const me=store.get("me",null);
+ if(me&&me!==n){msg("🌈 لِكُلِّ طَالِبٍ مَسَارُهُ وَقِصَصُهُ الخَاصَّةُ!<br>اِدْخُلْ إِلَى اسْمِكَ وَاسْتَمْتِعْ بِقِصَصِكَ، وَسَتَجِدُ لِكُلِّ صَدِيقٍ قِصَصًا تُنَاسِبُهُ 😊");return}
+ store.set("me",n);list(n);
+}
+function list(n){
+ const st=storiesOf(n),d=doneOf(n);
+ $("#app").innerHTML=`<button class="btn gray" id="bk">↩ القَائِمَةُ</button><h2>📖 قِصَصُ ${n}</h2>
+ <div class="grid">${st.map((s,i)=>`<button class="card" data-i="${i}"><div style="font-size:2.6rem">${s.e}</div><b>${s.t}</b><small>${d[i]?"✅ أَنْجَزْتَهَا":"اِضْغَطْ لِلْقِرَاءَةِ"}</small></button>`).join("")}</div>`;
+ $("#bk").onclick=home;
+ document.querySelectorAll(".card").forEach(b=>b.onclick=()=>story(n,+b.dataset.i));
+}
+function story(n,i){
+ const s=storiesOf(n)[i],qs=s.q,res=new Array(qs.length).fill(null);
+ $("#app").innerHTML=`<button class="btn gray" id="bk">↩ قِصَصِي</button>
+ <div class="story-box"><h2>${s.e} ${s.t}</h2><div class="text">${s.x}</div></div>
+ <div class="story-box"><h3>🎙️ سَجِّلْ صَوْتَكَ وَأَنْتَ تَقْرَأُ</h3>
+ <button class="btn" id="rec">⏺ اِبْدَأِ التَّسْجِيلَ</button><button class="btn alt" id="stp" disabled>⏹ إِيقَافٌ</button>
+ <div id="pl" style="display:none"><audio id="au" controls style="width:100%;margin-top:8px"></audio>
+ <a class="btn alt" id="dl" style="display:inline-block;text-decoration:none">⬇ حِفْظُ التَّسْجِيلِ</a><span> (لِإِعَادَةِ التَّسْجِيلِ اضْغَطْ ⏺ مِنْ جَدِيدٍ)</span></div><div id="re" class="fb"></div></div>
+ <div class="story-box"><h3>🧠 أَسْئِلَةُ الفَهْمِ</h3>${qs.map((q,k)=>`<div class="q" id="q${k}"><b>${k+1}) ${q.q}</b><div id="o${k}"></div><div class="fb" id="f${k}"></div></div>`).join("")}
+ <div id="fin"></div></div>`;
+ $("#bk").onclick=()=>list(n);
+ // recording
+ let mr,ch,stream;
+ $("#rec").onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);ch=[];
+  mr.ondataavailable=e=>ch.push(e.data);
+  mr.onstop=()=>{const b=new Blob(ch,{type:mr.mimeType||"audio/webm"}),u=URL.createObjectURL(b);$("#au").src=u;$("#dl").href=u;$("#dl").download=`قراءة-${n}-${s.t}.webm`;$("#pl").style.display="block";$("#re").textContent="🌟 أَحْسَنْتَ! اِسْتَمِعْ لِقِرَاءَتِكَ.";stream.getTracks().forEach(t=>t.stop())};
+  mr.start();$("#rec").disabled=true;$("#stp").disabled=false;$("#re").textContent="🔴 جَارٍ التَّسْجِيلُ... اِقْرَأْ بِصَوْتٍ وَاضِحٍ"}catch(e){msg("لَمْ يَعْمَلِ المِيكْرُوفُونُ. اِسْمَحْ بِاسْتِخْدَامِ المِيكْرُوفُونِ مِنْ إِعْدَادَاتِ المُتَصَفِّحِ 🎤")}};
+ $("#stp").onclick=()=>{mr.stop();$("#rec").disabled=false;$("#stp").disabled=true};
+ // questions
+ const good=["رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ 🌟","مُمْتَازٌ! وَاصِلْ ⭐","أَحْسَنْتَ! 👏"];
+ function fin(k,ok,ans){
+  res[k]=ok;const f=$("#f"+k);f.className="fb "+(ok?"ok":"bad");
+  f.textContent=ok?good[k%3]:"مُحَاوَلَةٌ جَمِيلَةٌ! الإِجَابَةُ الصَّحِيحَةُ: "+ans+" 💪";
+  if(res.every(r=>r!==null)){const d=store.get("done",{});d[n]=d[n]||{};d[n][i]=1;store.set("done",d);
+   $("#fin").innerHTML=`<p style="font-size:1.2rem">🎉 أَنْهَيْتَ القِصَّةَ بِنَجَاحٍ!</p><button class="btn" id="cb">🏆 شَهَادَةُ التَّقْدِيرِ</button>`;
+   $("#cb").onclick=()=>{$("#cn").textContent=n;$("#ct").textContent=s.t;$("#cd").textContent=new Date().toLocaleDateString("ar-OM");$("#certm").classList.add("on")};$("#cb").click()}
+ }
+ qs.forEach((q,k)=>{const o=$("#o"+k);
+  if(q.t==="mc"||q.t==="tf"){const opts=q.t==="mc"?q.o:["صَحٌّ ✔️","خَطَأٌ ✖️"],right=q.t==="mc"?q.a:(q.a?0:1);
+   opts.forEach((t,j)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{
+    o.querySelectorAll(".opt").forEach((x,m)=>{x.disabled=true;if(m===right)x.classList.add("ok")});
+    if(j!==right)b.classList.add("bad");fin(k,j===right,opts[right])};o.appendChild(b)})}
+  else{o.innerHTML=`<input type="text" id="i${k}" placeholder="اُكْتُبْ إِجَابَتَكَ هُنَا"> <button class="btn" id="c${k}">تَحَقَّقْ</button>`;
+   $("#c"+k).onclick=()=>{const v=norm($("#i"+k).value.trim());if(!v){$("#f"+k).textContent="اُكْتُبْ إِجَابَتَكَ أَوَّلًا ✍️";return}
+    $("#i"+k).disabled=$("#c"+k).disabled=true;fin(k,q.k.some(w=>v.includes(norm(w))),q.ans)}}
+ });
+}
+</script>
+<script>
+/* ===== تحدّي القرّاء: المتابعة والتعزيز وملاحظات أولياء الأمور ===== */
+const PRAISE=["🌟 أحسنت! قراءتك رائعة","👏 صوتٌ جميل وقراءة واضحة","🚀 تقدّم مذهل، واصل التحدّي","🏅 فهمٌ ممتاز للقصة","💎 مجتهد ومثابر، وأنا فخورة بك","📚 قارئ نجم بكل جدارة","✨ أداء متميز، استمر!","🌈 محاولة جميلة وأنا أثق بك","🎯 إجابات دقيقة وتركيز عالٍ","🦸 بطل التحدّي"];
+PRAISE.push("🌷 قراءة هادئة ومعبّرة","🏆 أنت قدوة لزملائك في القراءة","💡 فكرة ذكية في الإجابة","🕊️ أدب وحسن استماع","🔥 حماس رائع للقراءة","🧠 فهم عميق وتحليل جميل","📖 تقرأ بطلاقة وثقة","🎤 تسجيل صوتي متميز","⏰ التزام وسرعة في الإنجاز","🌻 تحسّن واضح عن المرة السابقة","🤝 تعاون وروح طيبة","🎉 أنجزت التحدّي بنجاح","🪄 خيالك واسع وإجاباتك مبدعة","💪 لا تستسلم، وهذا سر النجاح","👑 نجم الصف في القراءة");
+const TEACHER_WA=""; /* رقم واتساب المعلمة بالصيغة الدولية بدون + مثل 968XXXXXXXX */
+let DB=null,cur=null;
+const dbp=Promise.resolve();
+const API=async(p,o={})=>{const r=await fetch("/api/"+p,o);if(!r.ok)throw new Error(r.status);return r};
+const J=(m,b,pin)=>({method:m,headers:Object.assign({"content-type":"application/json"},pin?{"x-pin":pin}:{}),body:JSON.stringify(b)});
+async function chk(pin){try{await API("login",J("POST",{pin}));ss.s("pin",pin);return true}catch(e){return false}}
+const _MR=window.MediaRecorder;
+if(_MR){window.MediaRecorder=function(st,o){const m=new _MR(st,o),ch=[];m.addEventListener("dataavailable",e=>ch.push(e.data));m.addEventListener("stop",()=>{const c=window.__ctx;if(!c||isT())return;const b=new Blob(ch,{type:m.mimeType||"audio/webm"});fetch("/api/audio?n="+encodeURIComponent(c.n)+"&i="+c.i,{method:"POST",headers:{"content-type":b.type||"audio/webm"},body:b}).catch(()=>{})});return m};window.MediaRecorder.isTypeSupported=function(t){return _MR.isTypeSupported(t)}}
+const ss={m:{},g(k){try{return sessionStorage.getItem(k)}catch(e){return ss.m[k]||null}},s(k,v){try{v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k)}catch(e){ss.m[k]=v}}};
+const isT=()=>ss.g("t")==="1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const sid=n=>"s"+STUDENTS.findIndex(s=>s[0]===n);
+const getRec=n=>{const r=store.get("rec",{})[n]||{};r.s=r.s||{};return r};
+const getPr=n=>store.get("pr",{})[n]||{};
+function putRec(n,r){const a=store.get("rec",{});a[n]=r;store.set("rec",a);if(isT())return;Object.entries(r.s).forEach(([i,x])=>API("result",J("POST",Object.assign({n,i:+i},x))).catch(()=>{}));if(r.par)API("parent",J("POST",{n,par:r.par,pd:r.pd})).catch(()=>{})}
+function putPr(n,p){const a=store.get("pr",{});a[n]=p;store.set("pr",a);API("praise",J("POST",{n,p},ss.g("pin"))).catch(()=>{})}
+async function pullPr(n){try{const x=await (await API("praise?n="+encodeURIComponent(n))).json();if(x&&JSON.stringify(x)!==JSON.stringify(getPr(n))){const a=store.get("pr",{});a[n]=x;store.set("pr",a);if(cur===n)list(n)}}catch(e){}}
+
+function home(){
+ const T=isT();cur=null;
+ $("#app").innerHTML=`<div style="text-align:center">${T?`<button class="btn alt" id="d1">📊 لوحة المتابعة</button><button class="btn gray" id="ex">خروج المعلمة</button>`:`<button class="btn gray" id="tc">👩‍🏫 المعلمة</button>`}</div>
+ <h2>🏁 تَحَدِّي القُرَّاءِ — اِخْتَرْ اسْمَكَ وَابْدَأِ التَّحَدِّيَ!</h2>
+ <div class="grid">${sorted.map(([n],i)=>{const st=storiesOf(n),d=Object.keys(getRec(n).s).length;return `<button class="card" data-n="${n}"><div class="av" style="background:${colors[i%6]}">${n[0]}</div><b>${n}</b><small>${st[0].e} ${st[0].t}</small><small>${"⭐".repeat(d)||"🎯 ٤ مَحَطَّاتٍ بِانْتِظَارِكَ"}</small></button>`}).join("")}</div>`;
+ document.querySelectorAll(".card").forEach(b=>b.onclick=()=>pick(b.dataset.n));
+ {const tb=document.createElement("div");tb.style.textAlign="center";tb.innerHTML=[[1,"الصف الثالث - أول"],[2,"الصف الثالث - ثاني"]].map(([c,t])=>`<button class="btn ${c===CL?"":"gray"}" data-c="${c}">🏫 ${t}</button>`).join("");$("#app").insertBefore(tb,$("#app").firstChild);tb.querySelectorAll("button").forEach(b=>b.onclick=()=>{setCl(+b.dataset.c);home()})}
+ if(T){$("#d1").onclick=dash;$("#ex").onclick=()=>{ss.s("t",null);ss.s("me",null);home()}}else $("#tc").onclick=askPin;
+}
+function pick(n){
+ const me=null;
+ if(!isT()&&me&&me!==n){msg("🌈 لِكُلِّ طَالِبٍ مَسَارُهُ وَقِصَصُهُ الخَاصَّةُ!<br>اِدْخُلْ إِلَى اسْمِكَ وَاسْتَمْتِعْ بِتَحَدِّيكَ 😊");return}
+ if(!isT())ss.s("me",n);
+ list(n);
+}
+function askPin(){
+ $("#app").innerHTML=`<div class="story-box" style="text-align:center"><h3>🔐 رَمْزُ المُعَلِّمَةِ</h3><input type="password" id="pin" inputmode="numeric" style="padding:8px;border-radius:12px;border:2px solid var(--line);font:inherit;background:var(--bg);color:var(--ink)"> <button class="btn" id="go">دُخُولٌ</button><button class="btn gray" id="cx">رُجُوعٌ</button><div id="pe" class="fb bad"></div></div>`;
+ $("#go").onclick=async()=>{if(await chk($("#pin").value)){ss.s("t","1");ss.s("me",null);dash()}else $("#pe").textContent="الرَّمْزُ غَيْرُ صَحِيحٍ"};
+ $("#cx").onclick=home;
+}
+async function dash(){
+ $("#app").innerHTML="<p>⏳ جَارٍ التَّحْمِيلُ...</p>";
+ let rm={},pm={},au={};try{const d=await (await API("results",{headers:{"x-pin":ss.g("pin")||""}})).json();rm=d.rec;pm=d.pr;au=d.aud}catch(e){$("#app").innerHTML="<p>تعذّر تحميل البيانات. اخرجي وادخلي بالرمز من جديد.</p><button class='btn gray' id='bk'>↩</button>";$("#bk").onclick=home;return}
+ let fin=0;
+ const rows=sorted.map(([n])=>{const r=rm[n]||{s:{}},s=r.s||{},p=pm[n]||{},st=storiesOf(n),d=Object.keys(s).length,pts=Object.values(s).reduce((a,x)=>a+x.p,0);if(d)fin++;
+ return `<div class="story-box"><b>${n}</b> — ${d}/4 مَحَطَّاتٍ · ⭐ ${pts} نُقْطَةً
+ ${st.map((t,i)=>{const x=s[i];return `<div class="q">${t.e} ${t.t}: ${x?`✅ ⏱ ${fm(x.sec)} · ${x.p} نُقْطَةً${x.rec?" · 🎙️ سَجَّلَ صَوْتَهُ":""}`:"⏳ لَمْ يُنْجِزْهَا بَعْدُ"}${au[n]&&au[n][i]?`<br><audio controls preload="none" style="width:100%" src="/api/audio?n=${encodeURIComponent(n)}&i=${i}&pin=${encodeURIComponent(ss.g("pin")||"")}"></audio>`:""}<br><select data-n="${n}" data-i="${i}"><option value="">— اِخْتَارِي عِبَارَةَ تَعْزِيزٍ —</option>${PRAISE.map(z=>`<option${p[i]===z?" selected":""}>${z}</option>`).join("")}</select></div>`}).join("")}
+ ${r.par?`<div class="fb ok">📝 وَلِيُّ الأَمْرِ (${esc(r.pd||"")}): ${esc(r.par)}</div>`:""}</div>`}).join("");
+ const rep=sorted.map(([n])=>{const r=rm[n]||{s:{}};return n+": "+storiesOf(n).map((t,i)=>{const x=(r.s||{})[i];return t.t+"="+(x?fm(x.sec)+"/"+x.p:"—")}).join(" | ")+(r.par?" | ولي الأمر: "+r.par:"")}).join("\n");
+ $("#app").innerHTML=`<button class="btn gray" id="bk">↩ القَائِمَةُ</button><h2>📊 لَوْحَةُ مُتَابَعَةِ المُعَلِّمَةِ</h2>
+ <p>🔗 البَيَانَاتُ مُبَاشِرَةٌ مِنَ الخَادِمِ · بَدَأَ التَّحَدِّيَ ${fin} مِنْ ${sorted.length} طَالِبًا</p>
+ <button class="btn alt" id="rp">📋 تَقْرِيرٌ نَصِّيٌّ لِلنَّسْخِ</button><textarea id="rt" rows="8" style="display:none;width:100%;margin-top:6px" readonly></textarea>${rows}`;
+ $("#bk").onclick=home;
+ {const tb=document.createElement("div");tb.innerHTML=[[1,"الصف الثالث - أول"],[2,"الصف الثالث - ثاني"]].map(([c,t])=>`<button class="btn ${c===CL?"":"gray"}" data-c="${c}">🏫 ${t}</button>`).join("");$("#app").insertBefore(tb,$("#rp"));tb.querySelectorAll("button").forEach(b=>b.onclick=()=>{setCl(+b.dataset.c);dash()})}
+ {const w=document.createElement("div");w.innerHTML=`<textarea id="im" rows="3" style="width:100%;margin-top:6px" placeholder="الصقي هنا رسائل الواتساب التي وصلتك من الطلاب"></textarea><button class="btn" id="imb">⬇ استيراد النتائج</button><span id="ims" class="fb ok"></span>`;$("#app").insertBefore(w,$("#rp").nextSibling);$("#imb").onclick=()=>{let c=0;($("#im").value.match(/#NR:[A-Za-z0-9+\/=]+/g)||[]).forEach(t=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));if(o.n&&STUDENTS.some(s=>s[0]===o.n)){const r=getRec(o.n);r.s[o.i]={sec:o.sec,p:o.p,rec:o.rec,a:1};putRec(o.n,r);c++}}catch(e){}});$("#ims").textContent="تم استيراد "+c+" نتيجة";if(c)setTimeout(dash,800)}}
+ $("#rp").onclick=()=>{const t=$("#rt");t.value=rep;t.style.display="block";t.select();try{navigator.clipboard.writeText(rep)}catch(e){}};
+ document.querySelectorAll("select").forEach(s=>s.onchange=()=>{const n=s.dataset.n,p=getPr(n);p[s.dataset.i]=s.value;putPr(n,p)});
+}
+
+const _list=list;
+list=function(n){
+ _list(n);cur=n;
+ const r=getRec(n),pr=getPr(n),d=Object.keys(r.s).length,ev=Object.keys(r.s).filter(i=>isT()||pr[i]),pts=ev.reduce((a,i)=>a+r.s[i].p,0);
+ const badge=["🌱 قَارِئٌ نَاشِئٌ","🚀 قَارِئٌ مُنْطَلِقٌ","⭐ قَارِئٌ نَجْمٌ","🥇 بَطَلُ التَّحَدِّي"][Math.max(ev.length-1,0)];
+ const ch=document.createElement("div");ch.className="story-box";
+ ch.innerHTML=`<b>🏆 تَحَدِّي القُرَّاءِ</b> — ${d}/4 مَحَطَّاتٍ ${isT()?`· ⭐ ${pts} نُقْطَةً ${ev.length?"· "+badge:""}`:""}<div style="background:var(--line);border-radius:10px;height:14px;margin-top:6px"><div style="width:${d*25}%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--s),var(--y))"></div></div>`;
+ $("#app").insertBefore(ch,$(".grid"));
+ document.querySelectorAll(".grid .card").forEach((c,i)=>{const x=r.s[i];c.querySelector("small").innerHTML=(x?`✅ أَنْجَزْتَهَا${isT()?" · ⏱ "+fm(x.sec):""}`:`🎯 المَحَطَّةُ ${i+1} — اِبْدَأِ التَّحَدِّيَ`)+(pr[i]?`<br><b style="color:var(--ok)">${pr[i]}</b>`:"")});
+ const pn=document.createElement("div");pn.className="story-box";
+ pn.innerHTML=`<h3>📝 مُلَاحَظَاتُ وَلِيِّ الأَمْرِ</h3><textarea id="pt" rows="3" style="width:100%;border-radius:12px;border:2px solid var(--line);padding:8px;background:var(--bg);color:var(--ink)" placeholder="يَكْتُبُ وَلِيُّ الأَمْرِ مُلَاحَظَتَهُ عَنْ قِرَاءَةِ ابْنِهِ أَوِ ابْنَتِهِ هُنَا"></textarea><button class="btn" id="ps">حِفْظُ المُلَاحَظَةِ</button><span id="pm" class="fb ok"></span>`;
+ $("#app").appendChild(pn);$("#pt").value=r.par||"";
+ $("#ps").onclick=()=>{const q=getRec(n);q.par=$("#pt").value.slice(0,500);q.pd=new Date().toLocaleDateString("ar-OM");putRec(n,q);$("#pm").textContent="✅ تَمَّ الحِفْظُ"};
+ if(isT()){const tb=document.createElement("div");tb.className="story-box";tb.innerHTML="<h3>🎖️ عِبَارَاتُ التَّعْزِيزِ (لِلْمُعَلِّمَةِ)</h3>"+storiesOf(n).map((t,i)=>`<div class="q">${t.e} ${t.t}<br><select data-i="${i}"><option value="">— اخْتَارِي عِبَارَةً —</option>${PRAISE.map(z=>`<option${pr[i]===z?" selected":""}>${z}</option>`).join("")}</select></div>`).join("");$("#app").insertBefore(tb,$(".grid"));tb.querySelectorAll("select").forEach(s=>s.onchange=()=>{const p=getPr(n);p[s.dataset.i]=s.value;putPr(n,p)})}
+ $("#bk").onclick=home;
+ pullPr(n);
+};
+
+const _story=story;
+story=function(n,i){
+ cur=null;window.__ctx={n,i};_story(n,i);
+ const t0=Date.now(),tm=document.createElement("div");tm.className="story-box";tm.style.textAlign="center";
+ tm.innerHTML="⏱️ زَمَنُ المَحَطَّةِ: <b id='tk'>0:00</b>";
+ $("#app").insertBefore(tm,$("#bk").nextSibling);
+ const iv=setInterval(()=>{if(!$("#tk")){clearInterval(iv);return}$("#tk").textContent=fm(Math.round((Date.now()-t0)/1000))},1000);
+ const mo=new MutationObserver(()=>{
+  if(!$("#fin")||!$("#fin").innerHTML)return;
+  mo.disconnect();clearInterval(iv);
+  const sec=Math.round((Date.now()-t0)/1000),ok=document.querySelectorAll(".q .fb.ok").length,rec=!!$("#pl")&&$("#pl").style.display==="block",p=ok*10+(rec?20:0);
+  $("#tk").textContent=fm(sec);
+  $("#cp").textContent=getPr(n)[i]||"";
+  if(isT())return;
+  const r=getRec(n),x=r.s[i];
+  r.s[i]=x?{sec:x.sec,p:Math.max(x.p,p),rec:x.rec||rec,a:(x.a||1)+1}:{sec,p,rec,a:1};
+  putRec(n,r);
+  const qn=document.querySelectorAll(".q").length,code=btoa(unescape(encodeURIComponent(JSON.stringify({n,i,sec,p,rec})))),
+   txt=`🏆 تحدّي القرّاء\nالطالب: ${n}\nالقصة: ${storiesOf(n)[i].t}\nالزمن: ${fm(sec)}\nإجابات صحيحة: ${ok}/${qn}\nسجّل صوته: ${rec?"نعم":"لا"}\n#NR:${code}`;
+  const a=document.createElement("a");a.className="btn alt";a.target="_blank";a.rel="noopener";a.style.display="inline-block";a.style.textDecoration="none";
+  a.href="https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(txt);a.textContent="📲 إرسَالُ نَتِيجَتِي لِلْمُعَلِّمَةِ";$("#fin").insertAdjacentHTML("beforeend","<p class='fb ok'>✅ تم إرسال نتيجتك للمعلمة</p>");
+ });
+ mo.observe($("#fin"),{childList:true});
+};
+const ALL=[...sorted];let CL=+(ss.g("cl")||1);
+function setCl(c){CL=c;ss.s("cl",String(c));sorted=ALL.filter(s=>(s[2]||1)===c)}
+setCl(CL);home();
+</script>
+</body>
+</html>
